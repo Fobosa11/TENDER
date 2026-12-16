@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тендер-контур · отчёт по портфелю закупок</title>
+<style>
+:root{--navy:#16324F;--navy2:#24506F;--teal:#1F7A63;--amber:#B8860B;--red:#A93226;
+--ink:#1D2B3A;--muted:#5B6B7C;--line:#DCE4EC;--bg:#F4F7FA;--card:#FFFFFF}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",-apple-system,Roboto,Arial,sans-serif;color:var(--ink);
+background:var(--bg);font-size:13px;line-height:1.45}
+a{color:var(--navy2);text-decoration:none;border-bottom:1px solid rgba(36,80,111,.25)}
+a:hover{border-bottom-color:var(--navy2)}
+.hero{background:linear-gradient(135deg,#16324F 0%,#1E4A70 60%,#24506F 100%);color:#fff;
+padding:38px 48px 30px}
+.brand{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.72;margin-bottom:14px}
+.hero h1{margin:0 0 10px;font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.hero .meta{font-size:12.5px;opacity:.82}
+main{max-width:1220px;margin:0 auto;padding:28px 40px 60px}
+section{margin:0 0 30px}
+h2{font-size:17px;margin:0 0 4px;color:var(--navy);font-weight:600}
+h2 .n{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:6px;
+background:var(--navy);color:#fff;font-size:12px;margin-right:9px;vertical-align:2px}
+.lead{color:var(--muted);font-size:12.5px;margin:0 0 16px 35px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi-label{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi-value{font-size:26px;font-weight:600;color:var(--navy);margin:5px 0 3px;letter-spacing:-.02em}
+.kpi-note{font-size:10.5px;color:var(--muted)}
+.charts{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:12.5px;color:var(--navy);font-weight:600}
+svg{display:block;max-width:100%;height:auto}
+.axis{font-size:10px;fill:#7A8899}
+.val{font-size:10px;fill:#5B6B7C}
+.month{font-size:10.5px;fill:var(--navy);font-weight:600}
+.rowlbl{font-size:11px;fill:var(--ink)}
+.donut-wrap{display:flex;align-items:center;gap:14px}
+.donut{width:190px;flex:0 0 190px}
+.donut-total{font-size:22px;font-weight:600;fill:var(--navy)}
+.legend{list-style:none;margin:0;padding:0;font-size:11.5px;color:var(--ink)}
+.legend li{display:flex;align-items:center;gap:7px;margin:0 0 6px}
+.legend b{font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 9px}
+.gantt-scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.legend-row{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0}
+.gantt-note{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+.gantt-note b{color:var(--navy)}
+.risks{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.risk{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:11px 13px}
+.risk-empty{border-left-color:var(--teal)}
+.risk-value{font-size:20px;font-weight:600;color:var(--navy)}
+.risk-label{font-size:10.5px;color:var(--muted);margin-top:2px}
+.table-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+thead th{position:sticky;top:0;background:#EDF2F7;color:var(--navy);font-weight:600;font-size:10.5px;
+text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:2}
+tbody td{padding:7px 8px;border-bottom:1px solid #EFF3F7;vertical-align:top}
+tbody tr:nth-child(even){background:#FAFCFE}
+.subj .t{font-weight:500}
+.subj .s{font-size:10px;color:var(--muted);margin-top:1px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c,th.c{text-align:center}
+.cell-ok{background:#E4F2EB!important;color:#14533F;font-weight:600}
+.cell-warn{background:#FBF1D6!important;color:#6F5000;font-weight:600}
+.cell-bad{background:#F8DFDA!important;color:#8B2417;font-weight:600}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600;white-space:nowrap}
+.b-ok{background:#D6EFE4;color:#14533F}.b-warn{background:#FBEFCB;color:#7A5400}
+.b-bad{background:#F8D9D3;color:#8B2417}.b-mute{background:#E9EDF1;color:#5B6B7C}
+.params{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;background:var(--card);
+border:1px solid var(--line);border-radius:10px;padding:8px 18px}
+.param{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #E7EDF3;font-size:12px}
+.param span{color:var(--muted)}
+.param b{font-weight:600;color:var(--navy);white-space:nowrap}
+.formulas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin-top:14px;font-size:12px;color:var(--ink)}
+.formulas div{background:#fff;border-left:3px solid var(--navy2);padding:7px 12px;border-radius:0 6px 6px 0}
+.formulas code{font-family:Consolas,monospace;font-size:11.5px;color:var(--navy2)}
+.note-line{font-size:11.5px;color:var(--muted);margin:12px 0 0;max-width:900px}
+.props{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prop{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column}
+.prop-hi{border-top:3px solid var(--teal)}
+.prop-head{display:flex;gap:9px;align-items:baseline;margin-bottom:7px}
+.prop-num{font-size:10.5px;color:#fff;background:var(--navy);border-radius:5px;padding:1px 7px;font-weight:600}
+.prop-title{font-weight:600;font-size:12.5px;color:var(--navy);line-height:1.3}
+.prop p{margin:0 0 10px;font-size:11.5px;color:#3C4A59;flex:1}
+.prop-foot{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+.prio{font-weight:600;color:var(--teal)}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.phase{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.phase b{display:block;color:var(--navy);font-size:13px;margin-bottom:6px}
+.phase p{margin:0;font-size:11.5px;color:#3C4A59}
+.rules{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 20px;margin-top:14px}
+.rules ul{margin:0;padding:10px 0 10px 18px}
+.rules li{font-size:12px;margin:0 0 7px;color:#3C4A59}
+.foot{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:11px;color:var(--muted);
+display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.empty{color:var(--muted);font-size:12px}
+@media (max-width:1024px){
+  .kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}
+  .risks{grid-template-columns:repeat(3,1fr)}.props{grid-template-columns:repeat(2,1fr)}
+  .params{grid-template-columns:1fr 1fr}.roadmap{grid-template-columns:1fr}
+  main{padding:20px}
+}
+@media print{
+  body{background:#fff;font-size:10.5px}
+  .hero{padding:22px 26px}
+  main{padding:14px 26px;max-width:none}
+  section{page-break-inside:avoid}
+  .table-wrap{max-height:none;overflow:visible}
+  .gantt-scroll{overflow:visible}
+  thead th{position:static}
+  .props{grid-template-columns:repeat(3,1fr)}
+  a{color:inherit;border:0}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand">Dewan Consultants · тендер-контур</div>
+  <h1>Портфель закупок под персонал из Индии:<br>экономика, риски и план подготовки</h1>
+  <div class="meta">
+    Файл: Под_Индию_2026-10-22.xlsx &nbsp;·&nbsp; Закупок в выгрузке: 153
+    &nbsp;·&nbsp; Дата расчёта: 22.10.2026
+    &nbsp;·&nbsp; Отчёт сформирован: 16.12.2026, 15:09
+  </div>
+</header>
+<main>
+
+<section id="kpi">
+  <h2><span class="n">1</span>Ключевые показатели</h2>
+  <p class="lead">Расчёт по всем закупкам выгрузки. Экономика считается только по сделкам, прошедшим порог объёма — мелкие закупки не окупают мобилизацию работника.</p>
+  <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Активных закупок</div>
+        <div class="kpi-value">32</div>
+        <div class="kpi-note">из 153 в выгрузке</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Портфель НМЦ</div>
+        <div class="kpi-value">148,1 млн ₽</div>
+        <div class="kpi-note">сумма НМЦ активных закупок</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Средняя валовая маржа</div>
+        <div class="kpi-value">12,8%</div>
+        <div class="kpi-note">по сделкам, прошедшим порог объёма</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Средняя рентабельность</div>
+        <div class="kpi-value">9,1%</div>
+        <div class="kpi-note">чистая прибыль / выручка</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Ожидаемая маржа</div>
+        <div class="kpi-value">5,3 млн ₽</div>
+        <div class="kpi-note">маржа × вероятность победы</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Решений «Go»</div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-note">готовы к подаче заявки</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Дедлайны ±7 дней</div>
+        <div class="kpi-value">29</div>
+        <div class="kpi-note">истекли или требуют действий на этой неделе</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Минимальный запас прочности</div>
+        <div class="kpi-value">-12,9%</div>
+        <div class="kpi-note">худшая сделка портфеля; порог — 10%</div>
+      </div></div>
+</section>
+
+<section id="charts">
+  <h2><span class="n">2</span>Структура портфеля</h2>
+  <p class="lead">Слева — где сосредоточены деньги по видам работ. Справа — сколько закупок дошло до решения и с каким итогом.</p>
+  <div class="charts">
+    <div class="card"><h3>НМЦ по категориям, млн ₽</h3><svg viewBox="0 0 560 300" role="img" aria-label="НМЦ по категориям"><line x1="46" y1="204" x2="550" y2="204" stroke="#E3E9EF" stroke-width="1"/>
+              <text x="38" y="208" text-anchor="end" class="axis">0</text><line x1="46" y1="157" x2="550" y2="157" stroke="#E3E9EF" stroke-width="1"/>
+              <text x="38" y="161" text-anchor="end" class="axis">75</text><line x1="46" y1="110" x2="550" y2="110" stroke="#E3E9EF" stroke-width="1"/>
+              <text x="38" y="114" text-anchor="end" class="axis">150</text><line x1="46" y1="63" x2="550" y2="63" stroke="#E3E9EF" stroke-width="1"/>
+              <text x="38" y="67" text-anchor="end" class="axis">225</text><line x1="46" y1="16" x2="550" y2="16" stroke="#E3E9EF" stroke-width="1"/>
+              <text x="38" y="20" text-anchor="end" class="axis">300</text><g>
+        <rect x="54.0" y="16.0" width="26.0" height="188.0" fill="#24506F" rx="2"/>
+        <text x="67.0" y="11.0" text-anchor="middle" class="val">300.0</text>
+        <text x="67.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 67.0 218)">Строительство</text>
+      </g><g>
+        <rect x="96.0" y="88.0" width="26.0" height="116.0" fill="#24506F" rx="2"/>
+        <text x="109.0" y="83.0" text-anchor="middle" class="val">185.1</text>
+        <text x="109.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 109.0 218)">Не определён</text>
+      </g><g>
+        <rect x="138.0" y="110.1" width="26.0" height="93.9" fill="#24506F" rx="2"/>
+        <text x="151.0" y="105.1" text-anchor="middle" class="val">149.9</text>
+        <text x="151.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 151.0 218)">Подбор (RPO)</text>
+      </g><g>
+        <rect x="180.0" y="161.2" width="26.0" height="42.8" fill="#24506F" rx="2"/>
+        <text x="193.0" y="156.2" text-anchor="middle" class="val">68.4</text>
+        <text x="193.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 193.0 218)">ПРР / грузчики</text>
+      </g><g>
+        <rect x="222.0" y="193.7" width="26.0" height="10.3" fill="#24506F" rx="2"/>
+        <text x="235.0" y="188.7" text-anchor="middle" class="val">16.4</text>
+        <text x="235.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 235.0 218)">Иностранный п…</text>
+      </g><g>
+        <rect x="264.0" y="199.7" width="26.0" height="4.3" fill="#24506F" rx="2"/>
+        <text x="277.0" y="194.7" text-anchor="middle" class="val">6.8</text>
+        <text x="277.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 277.0 218)">Производство</text>
+      </g><g>
+        <rect x="306.0" y="202.1" width="26.0" height="1.9" fill="#24506F" rx="2"/>
+        <text x="319.0" y="197.1" text-anchor="middle" class="val">3.1</text>
+        <text x="319.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 319.0 218)">Разнорабочие</text>
+      </g><g>
+        <rect x="348.0" y="202.2" width="26.0" height="1.8" fill="#24506F" rx="2"/>
+        <text x="361.0" y="197.2" text-anchor="middle" class="val">2.9</text>
+        <text x="361.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 361.0 218)">Пищеблок</text>
+      </g><g>
+        <rect x="390.0" y="203.6" width="26.0" height="0.4" fill="#24506F" rx="2"/>
+        <text x="403.0" y="198.6" text-anchor="middle" class="val">0.6</text>
+        <text x="403.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 403.0 218)">Эксплуатация …</text>
+      </g><g>
+        <rect x="432.0" y="204.0" width="26.0" height="0.0" fill="#24506F" rx="2"/>
+        <text x="445.0" y="199.0" text-anchor="middle" class="val">0.0</text>
+        <text x="445.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 445.0 218)">Сельхоз</text>
+      </g><g>
+        <rect x="474.0" y="204.0" width="26.0" height="0.0" fill="#24506F" rx="2"/>
+        <text x="487.0" y="199.0" text-anchor="middle" class="val">0.0</text>
+        <text x="487.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 487.0 218)">Склад</text>
+      </g><g>
+        <rect x="516.0" y="204.0" width="26.0" height="0.0" fill="#24506F" rx="2"/>
+        <text x="529.0" y="199.0" text-anchor="middle" class="val">0.0</text>
+        <text x="529.0" y="218" text-anchor="end" class="axis"
+              transform="rotate(-38 529.0 218)">Клининг</text>
+      </g></svg></div>
+    <div class="card"><h3>Решения по закупкам</h3><div class="donut-wrap">
+      <svg viewBox="0 0 180 180" class="donut" role="img" aria-label="Решения по закупкам">
+        <circle cx="90" cy="90" r="62" fill="none" stroke="#1F7A63"
+        stroke-width="26" stroke-dasharray="12.73 376.83"
+        stroke-dashoffset="0.00" transform="rotate(-90 90 90)"/><circle cx="90" cy="90" r="62" fill="none" stroke="#C9A227"
+        stroke-width="26" stroke-dasharray="38.19 351.37"
+        stroke-dashoffset="-12.73" transform="rotate(-90 90 90)"/><circle cx="90" cy="90" r="62" fill="none" stroke="#A93226"
+        stroke-width="26" stroke-dasharray="30.55 359.00"
+        stroke-dashoffset="-50.92" transform="rotate(-90 90 90)"/><circle cx="90" cy="90" r="62" fill="none" stroke="#8C9BAA"
+        stroke-width="26" stroke-dasharray="308.08 81.48"
+        stroke-dashoffset="-81.48" transform="rotate(-90 90 90)"/>
+        <text x="90" y="86" text-anchor="middle" class="donut-total">153</text>
+        <text x="90" y="106" text-anchor="middle" class="axis">закупок</text>
+      </svg>
+      <ul class="legend">
+      <li><span class="dot" style="background:#1F7A63"></span>
+      <b>5</b> Go</li>
+      <li><span class="dot" style="background:#C9A227"></span>
+      <b>15</b> Уточнить</li>
+      <li><span class="dot" style="background:#A93226"></span>
+      <b>12</b> No-Go</li>
+      <li><span class="dot" style="background:#8C9BAA"></span>
+      <b>121</b> Закрыт</li>
+      <li><span class="dot" style="background:#5B7FA6"></span>
+      <b>0</b> Просрочена</li></ul>
+    </div></div>
+  </div>
+</section>
+
+<section id="gantt">
+  <h2><span class="n">3</span>Диаграмма Ганта: подготовка и мобилизация</h2>
+  <p class="lead">14 активных закупок с ближайшим дедлайном. Полоса — этап работ относительно даты подачи: анализ, заявка, торги, договор, исполнение.</p>
+  
+      <div class="gantt-scroll">
+        <svg viewBox="0 0 1044 470" width="1044" height="470" role="img" aria-label="Диаграмма Ганта">
+          <line x1="300" y1="32" x2="300" y2="430" stroke="#C7D5E2" stroke-width="1"/><text x="303" y="26" class="month">авг</text><text x="313" y="42" text-anchor="middle" class="axis">31</text><line x1="326" y1="32" x2="326" y2="430" stroke="#C7D5E2" stroke-width="1"/><text x="329" y="26" class="month">сен</text><text x="339" y="42" text-anchor="middle" class="axis">07</text><line x1="352" y1="32" x2="352" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="365" y="42" text-anchor="middle" class="axis">14</text><line x1="378" y1="32" x2="378" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="391" y="42" text-anchor="middle" class="axis">21</text><line x1="404" y1="32" x2="404" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="417" y="42" text-anchor="middle" class="axis">28</text><line x1="430" y1="32" x2="430" y2="430" stroke="#C7D5E2" stroke-width="1"/><text x="433" y="26" class="month">окт</text><text x="443" y="42" text-anchor="middle" class="axis">05</text><line x1="456" y1="32" x2="456" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="469" y="42" text-anchor="middle" class="axis">12</text><line x1="482" y1="32" x2="482" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="495" y="42" text-anchor="middle" class="axis">19</text><line x1="508" y1="32" x2="508" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="521" y="42" text-anchor="middle" class="axis">26</text><line x1="534" y1="32" x2="534" y2="430" stroke="#C7D5E2" stroke-width="1"/><text x="537" y="26" class="month">ноя</text><text x="547" y="42" text-anchor="middle" class="axis">02</text><line x1="560" y1="32" x2="560" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="573" y="42" text-anchor="middle" class="axis">09</text><line x1="586" y1="32" x2="586" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="599" y="42" text-anchor="middle" class="axis">16</text><line x1="612" y1="32" x2="612" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="625" y="42" text-anchor="middle" class="axis">23</text><line x1="638" y1="32" x2="638" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="651" y="42" text-anchor="middle" class="axis">30</text><line x1="664" y1="32" x2="664" y2="430" stroke="#C7D5E2" stroke-width="1"/><text x="667" y="26" class="month">дек</text><text x="677" y="42" text-anchor="middle" class="axis">07</text><line x1="690" y1="32" x2="690" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="703" y="42" text-anchor="middle" class="axis">14</text><line x1="716" y1="32" x2="716" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="729" y="42" text-anchor="middle" class="axis">21</text><line x1="742" y1="32" x2="742" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="755" y="42" text-anchor="middle" class="axis">28</text><line x1="768" y1="32" x2="768" y2="430" stroke="#C7D5E2" stroke-width="1"/><text x="771" y="26" class="month">янв</text><text x="781" y="42" text-anchor="middle" class="axis">04</text><line x1="794" y1="32" x2="794" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="807" y="42" text-anchor="middle" class="axis">11</text><line x1="820" y1="32" x2="820" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="833" y="42" text-anchor="middle" class="axis">18</text><line x1="846" y1="32" x2="846" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="859" y="42" text-anchor="middle" class="axis">25</text><line x1="872" y1="32" x2="872" y2="430" stroke="#C7D5E2" stroke-width="1"/><text x="875" y="26" class="month">фев</text><text x="885" y="42" text-anchor="middle" class="axis">01</text><line x1="898" y1="32" x2="898" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="911" y="42" text-anchor="middle" class="axis">08</text><line x1="924" y1="32" x2="924" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="937" y="42" text-anchor="middle" class="axis">15</text><line x1="950" y1="32" x2="950" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="963" y="42" text-anchor="middle" class="axis">22</text><line x1="976" y1="32" x2="976" y2="430" stroke="#C7D5E2" stroke-width="1"/><text x="979" y="26" class="month">мар</text><text x="989" y="42" text-anchor="middle" class="axis">01</text><line x1="1002" y1="32" x2="1002" y2="430" stroke="#EDF2F7" stroke-width="1"/><text x="1015" y="42" text-anchor="middle" class="axis">08</text>
+          <text x="4" y="42" class="month">Закупка</text>
+          <text x="292" y="42" text-anchor="end" class="axis">НМЦ, млн</text>
+          <g>
+        
+        <text x="4" y="63.5" class="rowlbl">Оказание услуг по предоставлению грузчиков и …</text>
+        <text x="292" y="63.5" text-anchor="end" class="axis">0.1</text>
+        <rect x="405.0" y="52" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Оказание услуг по предоставлению грузчиков и спецтехники для выполнения погрузочно-разгрузочных работ — этап 1: 30.09.2026 … 07.10.2026</title></rect><rect x="431.0" y="52" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Оказание услуг по предоставлению грузчиков и спецтехники для выполнения погрузочно-разгрузочных работ — этап 2: 07.10.2026 … 22.10.2026</title></rect><rect x="483.0" y="52" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Оказание услуг по предоставлению грузчиков и спецтехники для выполнения погрузочно-разгрузочных работ — этап 3: 22.10.2026 … 27.10.2026</title></rect><rect x="509.0" y="52" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Оказание услуг по предоставлению грузчиков и спецтехники для выполнения погрузочно-разгрузочных работ — этап 4: 27.10.2026 … 21.11.2026</title></rect><rect x="587.0" y="52" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Оказание услуг по предоставлению грузчиков и спецтехники для выполнения погрузочно-разгрузочных работ — этап 5: 21.11.2026 … 21.03.2027</title></rect><polygon points="493.1,71 488.1,77 498.1,77" fill="#16324F"/>
+      </g><g>
+        <rect x="0" y="73" width="1044" height="27" fill="#FAFCFE"/>
+        <text x="4" y="90.5" class="rowlbl">Оказание услуг на предоставление персонала дл…</text>
+        <text x="292" y="90.5" text-anchor="end" class="axis">0.2</text>
+        <rect x="405.0" y="79" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 1: 30.09.2026 … 07.10.2026</title></rect><rect x="431.0" y="79" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 2: 07.10.2026 … 22.10.2026</title></rect><rect x="483.0" y="79" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 3: 22.10.2026 … 27.10.2026</title></rect><rect x="509.0" y="79" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 4: 27.10.2026 … 21.11.2026</title></rect><rect x="587.0" y="79" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 5: 21.11.2026 … 21.03.2027</title></rect><polygon points="493.1,98 488.1,104 498.1,104" fill="#16324F"/>
+      </g><g>
+        
+        <text x="4" y="117.5" class="rowlbl">Оказание услуг на предоставление персонала дл…</text>
+        <text x="292" y="117.5" text-anchor="end" class="axis">0.2</text>
+        <rect x="405.0" y="106" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 1: 30.09.2026 … 07.10.2026</title></rect><rect x="431.0" y="106" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 2: 07.10.2026 … 22.10.2026</title></rect><rect x="483.0" y="106" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 3: 22.10.2026 … 27.10.2026</title></rect><rect x="509.0" y="106" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 4: 27.10.2026 … 21.11.2026</title></rect><rect x="587.0" y="106" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Оказание услуг на предоставление персонала для обеспечения работы пищеблока — этап 5: 21.11.2026 … 21.03.2027</title></rect><polygon points="493.1,125 488.1,131 498.1,131" fill="#16324F"/>
+      </g><g>
+        <rect x="0" y="127" width="1044" height="27" fill="#FAFCFE"/>
+        <text x="4" y="144.5" class="rowlbl">Аутсорсинговые услуги для пищевого производст…</text>
+        <text x="292" y="144.5" text-anchor="end" class="axis">—</text>
+        <rect x="405.0" y="133" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Аутсорсинговые услуги для пищевого производства — этап 1: 30.09.2026 … 07.10.2026</title></rect><rect x="431.0" y="133" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Аутсорсинговые услуги для пищевого производства — этап 2: 07.10.2026 … 22.10.2026</title></rect><rect x="483.0" y="133" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Аутсорсинговые услуги для пищевого производства — этап 3: 22.10.2026 … 27.10.2026</title></rect><rect x="509.0" y="133" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Аутсорсинговые услуги для пищевого производства — этап 4: 27.10.2026 … 21.11.2026</title></rect><rect x="587.0" y="133" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Аутсорсинговые услуги для пищевого производства — этап 5: 21.11.2026 … 21.03.2027</title></rect><polygon points="493.1,152 488.1,158 498.1,158" fill="#16324F"/>
+      </g><g>
+        
+        <text x="4" y="171.5" class="rowlbl">Предоставление услуг разнорабочих</text>
+        <text x="292" y="171.5" text-anchor="end" class="axis">—</text>
+        <rect x="405.0" y="160" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Предоставление услуг разнорабочих — этап 1: 30.09.2026 … 07.10.2026</title></rect><rect x="431.0" y="160" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Предоставление услуг разнорабочих — этап 2: 07.10.2026 … 22.10.2026</title></rect><rect x="483.0" y="160" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Предоставление услуг разнорабочих — этап 3: 22.10.2026 … 27.10.2026</title></rect><rect x="509.0" y="160" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Предоставление услуг разнорабочих — этап 4: 27.10.2026 … 21.11.2026</title></rect><rect x="587.0" y="160" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Предоставление услуг разнорабочих — этап 5: 21.11.2026 … 21.03.2027</title></rect><polygon points="493.1,179 488.1,185 498.1,185" fill="#16324F"/>
+      </g><g>
+        <rect x="0" y="181" width="1044" height="27" fill="#FAFCFE"/>
+        <text x="4" y="198.5" class="rowlbl">Оказание услуг по предоставлению труда работн…</text>
+        <text x="292" y="198.5" text-anchor="end" class="axis">61.0</text>
+        <rect x="405.0" y="187" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Оказание услуг по предоставлению труда работников (персонала) — этап 1: 30.09.2026 … 07.10.2026</title></rect><rect x="431.0" y="187" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Оказание услуг по предоставлению труда работников (персонала) — этап 2: 07.10.2026 … 22.10.2026</title></rect><rect x="483.0" y="187" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Оказание услуг по предоставлению труда работников (персонала) — этап 3: 22.10.2026 … 27.10.2026</title></rect><rect x="509.0" y="187" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Оказание услуг по предоставлению труда работников (персонала) — этап 4: 27.10.2026 … 21.11.2026</title></rect><rect x="587.0" y="187" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Оказание услуг по предоставлению труда работников (персонала) — этап 5: 21.11.2026 … 21.03.2027</title></rect><polygon points="493.1,206 488.1,212 498.1,212" fill="#16324F"/>
+      </g><g>
+        
+        <text x="4" y="225.5" class="rowlbl">Услуги грузчиков : погрузочно-разгрузочные ра…</text>
+        <text x="292" y="225.5" text-anchor="end" class="axis">0.2</text>
+        <rect x="405.0" y="214" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Услуги грузчиков : погрузочно-разгрузочные работы, такелажные работы — этап 1: 01.10.2026 … 08.10.2026</title></rect><rect x="431.0" y="214" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Услуги грузчиков : погрузочно-разгрузочные работы, такелажные работы — этап 2: 08.10.2026 … 23.10.2026</title></rect><rect x="483.0" y="214" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Услуги грузчиков : погрузочно-разгрузочные работы, такелажные работы — этап 3: 23.10.2026 … 28.10.2026</title></rect><rect x="509.0" y="214" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Услуги грузчиков : погрузочно-разгрузочные работы, такелажные работы — этап 4: 28.10.2026 … 22.11.2026</title></rect><rect x="587.0" y="214" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Услуги грузчиков : погрузочно-разгрузочные работы, такелажные работы — этап 5: 22.11.2026 … 22.03.2027</title></rect><polygon points="496.9,233 491.9,239 501.9,239" fill="#16324F"/>
+      </g><g>
+        <rect x="0" y="235" width="1044" height="27" fill="#FAFCFE"/>
+        <text x="4" y="252.5" class="rowlbl">Закупка услуг по предоставлению персонала для…</text>
+        <text x="292" y="252.5" text-anchor="end" class="axis">—</text>
+        <rect x="405.0" y="241" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Закупка услуг по предоставлению персонала для выполнения производственных работ в цехах — этап 1: 01.10.2026 … 08.10.2026</title></rect><rect x="431.0" y="241" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Закупка услуг по предоставлению персонала для выполнения производственных работ в цехах — этап 2: 08.10.2026 … 23.10.2026</title></rect><rect x="483.0" y="241" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Закупка услуг по предоставлению персонала для выполнения производственных работ в цехах — этап 3: 23.10.2026 … 28.10.2026</title></rect><rect x="509.0" y="241" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Закупка услуг по предоставлению персонала для выполнения производственных работ в цехах — этап 4: 28.10.2026 … 22.11.2026</title></rect><rect x="587.0" y="241" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Закупка услуг по предоставлению персонала для выполнения производственных работ в цехах — этап 5: 22.11.2026 … 22.03.2027</title></rect><polygon points="496.9,260 491.9,266 501.9,266" fill="#16324F"/>
+      </g><g>
+        
+        <text x="4" y="279.5" class="rowlbl">Закупка услуг по предоставлению персонала для…</text>
+        <text x="292" y="279.5" text-anchor="end" class="axis">—</text>
+        <rect x="405.0" y="268" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Закупка услуг по предоставлению персонала для выполнения вспомогательных работ в цехах — этап 1: 01.10.2026 … 08.10.2026</title></rect><rect x="431.0" y="268" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Закупка услуг по предоставлению персонала для выполнения вспомогательных работ в цехах — этап 2: 08.10.2026 … 23.10.2026</title></rect><rect x="483.0" y="268" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Закупка услуг по предоставлению персонала для выполнения вспомогательных работ в цехах — этап 3: 23.10.2026 … 28.10.2026</title></rect><rect x="509.0" y="268" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Закупка услуг по предоставлению персонала для выполнения вспомогательных работ в цехах — этап 4: 28.10.2026 … 22.11.2026</title></rect><rect x="587.0" y="268" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Закупка услуг по предоставлению персонала для выполнения вспомогательных работ в цехах — этап 5: 22.11.2026 … 22.03.2027</title></rect><polygon points="496.9,287 491.9,293 501.9,293" fill="#16324F"/>
+      </g><g>
+        <rect x="0" y="289" width="1044" height="27" fill="#FAFCFE"/>
+        <text x="4" y="306.5" class="rowlbl">Оказание комплекса услуг разнорабочих на объе…</text>
+        <text x="292" y="306.5" text-anchor="end" class="axis">—</text>
+        <rect x="405.0" y="295" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Оказание комплекса услуг разнорабочих на объектах — этап 1: 01.10.2026 … 08.10.2026</title></rect><rect x="431.0" y="295" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Оказание комплекса услуг разнорабочих на объектах — этап 2: 08.10.2026 … 23.10.2026</title></rect><rect x="483.0" y="295" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Оказание комплекса услуг разнорабочих на объектах — этап 3: 23.10.2026 … 28.10.2026</title></rect><rect x="509.0" y="295" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Оказание комплекса услуг разнорабочих на объектах — этап 4: 28.10.2026 … 22.11.2026</title></rect><rect x="587.0" y="295" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Оказание комплекса услуг разнорабочих на объектах — этап 5: 22.11.2026 … 22.03.2027</title></rect><polygon points="496.9,314 491.9,320 501.9,320" fill="#16324F"/>
+      </g><g>
+        
+        <text x="4" y="333.5" class="rowlbl">Оказание услуг разнорабочих</text>
+        <text x="292" y="333.5" text-anchor="end" class="axis">—</text>
+        <rect x="405.0" y="322" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Оказание услуг разнорабочих — этап 1: 01.10.2026 … 08.10.2026</title></rect><rect x="431.0" y="322" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Оказание услуг разнорабочих — этап 2: 08.10.2026 … 23.10.2026</title></rect><rect x="483.0" y="322" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Оказание услуг разнорабочих — этап 3: 23.10.2026 … 28.10.2026</title></rect><rect x="509.0" y="322" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Оказание услуг разнорабочих — этап 4: 28.10.2026 … 22.11.2026</title></rect><rect x="587.0" y="322" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Оказание услуг разнорабочих — этап 5: 22.11.2026 … 22.03.2027</title></rect><polygon points="496.9,341 491.9,347 501.9,347" fill="#16324F"/>
+      </g><g>
+        <rect x="0" y="343" width="1044" height="27" fill="#FAFCFE"/>
+        <text x="4" y="360.5" class="rowlbl">аутсорсинг персонала</text>
+        <text x="292" y="360.5" text-anchor="end" class="axis">—</text>
+        <rect x="405.0" y="349" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>аутсорсинг персонала — этап 1: 01.10.2026 … 08.10.2026</title></rect><rect x="431.0" y="349" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>аутсорсинг персонала — этап 2: 08.10.2026 … 23.10.2026</title></rect><rect x="483.0" y="349" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>аутсорсинг персонала — этап 3: 23.10.2026 … 28.10.2026</title></rect><rect x="509.0" y="349" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>аутсорсинг персонала — этап 4: 28.10.2026 … 22.11.2026</title></rect><rect x="587.0" y="349" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>аутсорсинг персонала — этап 5: 22.11.2026 … 22.03.2027</title></rect><polygon points="496.9,368 491.9,374 501.9,374" fill="#16324F"/>
+      </g><g>
+        
+        <text x="4" y="387.5" class="rowlbl">Аутсорсинг персонала</text>
+        <text x="292" y="387.5" text-anchor="end" class="axis">—</text>
+        <rect x="405.0" y="376" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Аутсорсинг персонала — этап 1: 01.10.2026 … 08.10.2026</title></rect><rect x="431.0" y="376" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Аутсорсинг персонала — этап 2: 08.10.2026 … 23.10.2026</title></rect><rect x="483.0" y="376" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Аутсорсинг персонала — этап 3: 23.10.2026 … 28.10.2026</title></rect><rect x="509.0" y="376" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Аутсорсинг персонала — этап 4: 28.10.2026 … 22.11.2026</title></rect><rect x="587.0" y="376" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Аутсорсинг персонала — этап 5: 22.11.2026 … 22.03.2027</title></rect><polygon points="496.9,395 491.9,401 501.9,401" fill="#16324F"/>
+      </g><g>
+        <rect x="0" y="397" width="1044" height="27" fill="#FAFCFE"/>
+        <text x="4" y="414.5" class="rowlbl">Аутсорсинг персонала</text>
+        <text x="292" y="414.5" text-anchor="end" class="axis">—</text>
+        <rect x="405.0" y="403" width="50.0" height="15"
+                 rx="3" fill="#2E7D6B"><title>Аутсорсинг персонала — этап 1: 01.10.2026 … 08.10.2026</title></rect><rect x="431.0" y="403" width="76.0" height="15"
+                 rx="3" fill="#D9A93A"><title>Аутсорсинг персонала — этап 2: 08.10.2026 … 23.10.2026</title></rect><rect x="483.0" y="403" width="50.0" height="15"
+                 rx="3" fill="#C0503F"><title>Аутсорсинг персонала — этап 3: 23.10.2026 … 28.10.2026</title></rect><rect x="509.0" y="403" width="102.0" height="15"
+                 rx="3" fill="#5B7FA6"><title>Аутсорсинг персонала — этап 4: 28.10.2026 … 22.11.2026</title></rect><rect x="587.0" y="403" width="440.0" height="15"
+                 rx="3" fill="#8FB08A"><title>Аутсорсинг персонала — этап 5: 22.11.2026 … 22.03.2027</title></rect><polygon points="496.9,422 491.9,428 501.9,428" fill="#16324F"/>
+      </g><line x1="493.1" y1="32" x2="493.1" y2="430"
+                 stroke="#16324F" stroke-width="1.5" stroke-dasharray="4 3"/>
+                 <text x="497.1" y="444" class="axis">дата расчёта</text>
+        </svg>
+      </div>
+      <ul class="legend legend-row"><li><span class="dot" style="background:#2E7D6B"></span>Анализ и экономика</li><li><span class="dot" style="background:#D9A93A"></span>Подготовка заявки</li><li><span class="dot" style="background:#C0503F"></span>Подача и торги</li><li><span class="dot" style="background:#5B7FA6"></span>Договор и мобилизация</li><li><span class="dot" style="background:#8FB08A"></span>Исполнение</li></ul><p class="gantt-note">Пик нагрузки: <b>14</b> закупок с дедлайном в одну неделю начиная с 22.10.2026. Это аргумент за шаблоны заявок и ограничение «не более 5 в работе».</p>
+</section>
+
+<section id="risks">
+  <h2><span class="n">4</span>Флаги риска</h2>
+  <p class="lead">Красная полоса — проблема, которую надо снять. Зелёная — показатель в норме.</p>
+  <div class="risks">
+      <div class="risk risk-empty">
+        <div class="risk-value">0</div>
+        <div class="risk-label">Просроченные закупки</div>
+      </div>
+      <div class="risk ">
+        <div class="risk-value">18</div>
+        <div class="risk-label">Активные без НМЦ</div>
+      </div>
+      <div class="risk ">
+        <div class="risk-value">1</div>
+        <div class="risk-label">Отрицательная маржа</div>
+      </div>
+      <div class="risk risk-empty">
+        <div class="risk-value">0</div>
+        <div class="risk-label">Запас прочности &lt; 10%</div>
+      </div>
+      <div class="risk ">
+        <div class="risk-value">41</div>
+        <div class="risk-label">Ниже порога мобилизации</div>
+      </div>
+      <div class="risk ">
+        <div class="risk-value">80</div>
+        <div class="risk-label">Нет данных о НМЦ</div>
+      </div></div>
+</section>
+
+<section id="table">
+  <h2><span class="n">5</span>Экономика закупок</h2>
+  <p class="lead">Отсортировано по решению: сначала Go, затем «уточнить», затем отказы. Маржа и рентабельность — от выручки без НДС.</p>
+  
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th class="c">№</th><th>Закупка</th><th class="r">НМЦ, ₽</th><th class="c">Объём,<br>ч-мес</th>
+            <th class="r">Себестоимость, ₽</th><th class="r">Чистая<br>прибыль, ₽</th>
+            <th class="c">Маржа</th><th class="c">Рент.</th><th class="c">ТБ цены,<br>₽/ч-мес</th>
+            <th class="c">Запас</th><th class="c">Решение</th>
+          </tr></thead>
+          <tbody><tr>
+        <td class="c">87</td>
+        <td class="subj"><div class="t">Оказание аутстаффинговых услуг</div><div class="s">Санкт-Петербург · Не определён</div></td>
+        <td class="r">31 919 250</td>
+        <td class="c">290</td>
+        <td class="r">20 761 291</td>
+        <td class="r">3 381 087</td>
+        <td class="c cell-ok">17,8%</td>
+        <td class="c">13,4%</td>
+        <td class="c">71 591</td>
+        <td class="c">17,8%</td>
+        <td class="c"><span class="badge b-ok">Go</span></td>
+      </tr><tr>
+        <td class="c">10</td>
+        <td class="subj"><div class="t">Оказание услуг по профессиональной уборке помещений, территорий, техническому обслуживанию электротехнических и сантехнических приборов, погрузочных работ и услуг разнорабочих</div><div class="s">Иркутская обл. / Иркутск · ПРР / грузчики</div></td>
+        <td class="r">20 674 288</td>
+        <td class="c">188</td>
+        <td class="r">13 538 187</td>
+        <td class="r">2 121 718</td>
+        <td class="c cell-ok">17,3%</td>
+        <td class="c">13,0%</td>
+        <td class="c">72 012</td>
+        <td class="c">17,3%</td>
+        <td class="c"><span class="badge b-ok">Go</span></td>
+      </tr><tr>
+        <td class="c">8</td>
+        <td class="subj"><div class="t">Выполнение работ по организации ПРР ( Грузчики )</div><div class="s">Московская обл. · ПРР / грузчики</div></td>
+        <td class="r">20 000 000</td>
+        <td class="c">182</td>
+        <td class="r">13 061 109</td>
+        <td class="r">2 079 168</td>
+        <td class="c cell-ok">17,5%</td>
+        <td class="c">13,1%</td>
+        <td class="c">71 764</td>
+        <td class="c">17,5%</td>
+        <td class="c"><span class="badge b-ok">Go</span></td>
+      </tr><tr>
+        <td class="c">9</td>
+        <td class="subj"><div class="t">Оказание погрузочно-разгрузочных услуг (услуги грузчиков )</div><div class="s">Москва · ПРР / грузчики</div></td>
+        <td class="r">6 884 000</td>
+        <td class="c">63</td>
+        <td class="r">4 568 493</td>
+        <td class="r">661 006</td>
+        <td class="c cell-ok">16,2%</td>
+        <td class="c">12,1%</td>
+        <td class="c">72 516</td>
+        <td class="c">16,2%</td>
+        <td class="c"><span class="badge b-ok">Go</span></td>
+      </tr><tr>
+        <td class="c">12</td>
+        <td class="subj"><div class="t">Оказание услуг грузчиков по погрузке-разгрузке и перемещению объектов имущества</div><div class="s">Москва · ПРР / грузчики</div></td>
+        <td class="r">5 367 600</td>
+        <td class="c">49</td>
+        <td class="r">3 586 825</td>
+        <td class="r">496 894</td>
+        <td class="c cell-ok">15,6%</td>
+        <td class="c">11,7%</td>
+        <td class="c">73 201</td>
+        <td class="c">15,6%</td>
+        <td class="c"><span class="badge b-ok">Go</span></td>
+      </tr><tr>
+        <td class="c">94</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению труда работников (персонала)</div><div class="s">Свердловская обл. / Екатеринбург · Не определён</div></td>
+        <td class="r">61 000 000</td>
+        <td class="c">555</td>
+        <td class="r">39 646 549</td>
+        <td class="r">6 483 838</td>
+        <td class="c cell-ok">17,9%</td>
+        <td class="c">13,4%</td>
+        <td class="c">71 435</td>
+        <td class="c">17,9%</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">13</td>
+        <td class="subj"><div class="t">Предоставление грузчиков</div><div class="s">Красноярский край / Норильск · ПРР / грузчики</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">41</td>
+        <td class="subj"><div class="t">Аутсорсинговые услуги для пищевого производства</div><div class="s">Санкт-Петербург · Пищеблок</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">47</td>
+        <td class="subj"><div class="t">Закупка услуг по предоставлению персонала для выполнения производственных работ в цехах</div><div class="s">Свердловская обл. / Полевской · Производство</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">48</td>
+        <td class="subj"><div class="t">Закупка услуг по предоставлению персонала для выполнения вспомогательных работ в цехах</div><div class="s">Свердловская обл. / Полевской · Производство</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">52</td>
+        <td class="subj"><div class="t">Оказание комплекса услуг разнорабочих на объектах</div><div class="s">Иркутская обл. / Иркутск · Разнорабочие</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">53</td>
+        <td class="subj"><div class="t">Оказание услуг разнорабочих</div><div class="s">Москва · Разнорабочие</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">54</td>
+        <td class="subj"><div class="t">Предоставление услуг разнорабочих</div><div class="s">Хабаровский край / Хабаровск · Разнорабочие</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">71</td>
+        <td class="subj"><div class="t">ХАЯТ Россия_Приглашение к участию в тендере на услуги аутсорсинга складского персонала</div><div class="s">Регион не указан · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">72</td>
+        <td class="subj"><div class="t">Анализ рынка услуг по аутсорсингу персонала для объектов РЦ, СЦ и ТВХ</div><div class="s">Москва · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">88</td>
+        <td class="subj"><div class="t">Услуги по предоставлению персонала (аутстаффинг)</div><div class="s">Московская обл. · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">96</td>
+        <td class="subj"><div class="t">Оказание услуг/выполнение работ/аутстаффинг персонала</div><div class="s">Краснодарский край / Краснодар · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">97</td>
+        <td class="subj"><div class="t">Аутсорсинговые услуги в ГМ Калуга (мониторинг цен)</div><div class="s">Калужская обл. / Калуга · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">133</td>
+        <td class="subj"><div class="t">Оказание услуг по подбору персонала</div><div class="s">Краснодарский край / Анапа · Подбор (RPO)</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">134</td>
+        <td class="subj"><div class="t">Оказание услуг по поиску и подбору персонала</div><div class="s">Ленинградская обл. / Сосновый Бор · Подбор (RPO)</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-warn">Уточнить</span></td>
+      </tr><tr>
+        <td class="c">95</td>
+        <td class="subj"><div class="t">Услуги по предоставлению персонала ПИЗО</div><div class="s">Татарстан · Не определён</div></td>
+        <td class="r">717 480</td>
+        <td class="c">7</td>
+        <td class="r">641 519</td>
+        <td class="r">-73 514</td>
+        <td class="c cell-bad">-12,9%</td>
+        <td class="c">-12,9%</td>
+        <td class="c">91 646</td>
+        <td class="c">-12,9%</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">11</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению грузчиков и спецтехники для выполнения погрузочно-разгрузочных работ</div><div class="s">Самарская обл. / Самара · ПРР / грузчики</div></td>
+        <td class="r">60 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">14</td>
+        <td class="subj"><div class="t">Услуги грузчиков</div><div class="s">Самарская обл. / Самара · ПРР / грузчики</div></td>
+        <td class="r">52 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">15</td>
+        <td class="subj"><div class="t">Услуги грузчиков : погрузочно-разгрузочные работы, такелажные работы</div><div class="s">Воронежская обл. / Воронеж · ПРР / грузчики</div></td>
+        <td class="r">210 000</td>
+        <td class="c">2</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">39</td>
+        <td class="subj"><div class="t">Оказание услуг на предоставление персонала для обеспечения работы пищеблока</div><div class="s">Тульская обл. / Тула · Пищеблок</div></td>
+        <td class="r">207 609</td>
+        <td class="c">2</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">40</td>
+        <td class="subj"><div class="t">Оказание услуг на предоставление персонала для обеспечения работы пищеблока</div><div class="s">Тульская обл. / Тула · Пищеблок</div></td>
+        <td class="r">207 609</td>
+        <td class="c">2</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">51</td>
+        <td class="subj"><div class="t">Услуги разнорабочего</div><div class="s">Пермский край · Разнорабочие</div></td>
+        <td class="r">363 924</td>
+        <td class="c">3</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">89</td>
+        <td class="subj"><div class="t">Предоставление персонала (Аутсорс)</div><div class="s">Краснодарский край / Геленджик · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">90</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению персонала</div><div class="s">Татарстан / Набережные Челны · Не определён</div></td>
+        <td class="r">389 390</td>
+        <td class="c">4</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">91</td>
+        <td class="subj"><div class="t">аутсорсинг персонала</div><div class="s">Нижегородская обл. / Нижний Новгород · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">92</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала</div><div class="s">Тверская обл. · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">93</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала</div><div class="s">Тверская обл. · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-bad">No-Go</span></td>
+      </tr><tr>
+        <td class="c">1</td>
+        <td class="subj"><div class="t">Оказание услуг по осуществлению миграционного учета иностранных граждан</div><div class="s">Кемеровская обл. / Кемерово · Иностранный персонал</div></td>
+        <td class="r">50 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td class="subj"><div class="t">Оказание услуг по организации визово-миграционной поддержки</div><div class="s">Москва · Иностранный персонал</div></td>
+        <td class="r">1 320 000</td>
+        <td class="c">12</td>
+        <td class="r">957 116</td>
+        <td class="r">65 913</td>
+        <td class="c cell-warn">8,4%</td>
+        <td class="c">6,3%</td>
+        <td class="c">79 760</td>
+        <td class="c">8,4%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала с привлечением иностранных работников с полным циклом визового оформления на склады РЦ Lamoda</div><div class="s">Москва · Иностранный персонал</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td class="subj"><div class="t">Закупка услуги. Подбор, оформление и доставка иностранных работников (граждан Индии)</div><div class="s">Московская обл. / Электросталь · Иностранный персонал</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td class="subj"><div class="t">Оказание рекрутинговых услуг по привлечению иностранных граждан</div><div class="s">Москва · Иностранный персонал</div></td>
+        <td class="r">15 016 000</td>
+        <td class="c">137</td>
+        <td class="r">9 828 020</td>
+        <td class="r">1 544 735</td>
+        <td class="c cell-ok">17,3%</td>
+        <td class="c">13,0%</td>
+        <td class="c">71 737</td>
+        <td class="c">17,3%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">6</td>
+        <td class="subj"><div class="t">Услуги по подбору и сопровождению иностранных работников (персонала)</div><div class="s">Калужская обл. / Калуга · Иностранный персонал</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">7</td>
+        <td class="subj"><div class="t">28839: Закупка услуг по подбору персонала из Индии для рабочих специальностей ООО &quot;Приангарский ЛПК&quot; в 2026г.</div><div class="s">Красноярский край / Кодинск · Иностранный персонал</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">16</td>
+        <td class="subj"><div class="t">Закупка, услуг по Аутсорсингу персонала -грузчики. Москва</div><div class="s">Москва · ПРР / грузчики</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">17</td>
+        <td class="subj"><div class="t">_ Аутсорсинг персонала _ услуги кладовщиков и грузчиков. МОНИТОРИНГ цен</div><div class="s">Московская обл. · ПРР / грузчики</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">18</td>
+        <td class="subj"><div class="t">Выбор поставщика услуг аутстаффинга по предоставлению персонала подсобных рабочих и грузчиков ПАО &quot;Нижнекамскшина&quot;, ООО &quot;НЗГШ&quot;, ООО &quot;Торговый дом &quot;Кама&quot; (долгосрочный договор)</div><div class="s">Татарстан / Нижнекамск · ПРР / грузчики</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">19</td>
+        <td class="subj"><div class="t">Оказание услуги грузового автомобильного транспорта с грузчиками</div><div class="s">Саха (Якутия) / Якутск · ПРР / грузчики</div></td>
+        <td class="r">316 667</td>
+        <td class="c">3</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">20</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению грузчиков</div><div class="s">Марий Эл / Йошкар-Ола · ПРР / грузчики</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">21</td>
+        <td class="subj"><div class="t">Оказание аутсорсинговых услуг по погрузке-разгрузке на объектах заказчика</div><div class="s">Татарстан / Казань · ПРР / грузчики</div></td>
+        <td class="r">9 609 600</td>
+        <td class="c">87</td>
+        <td class="r">6 279 875</td>
+        <td class="r">995 794</td>
+        <td class="c cell-ok">17,5%</td>
+        <td class="c">13,1%</td>
+        <td class="c">72 182</td>
+        <td class="c">17,5%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">22</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению грузчиков и спецтехники для выполнения погрузочно-разгрузочных работ</div><div class="s">Самарская обл. / Самара · ПРР / грузчики</div></td>
+        <td class="r">60 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">23</td>
+        <td class="subj"><div class="t">Оказание услуг грузчика -котломойщика</div><div class="s">Регион не указан · ПРР / грузчики</div></td>
+        <td class="r">483 000</td>
+        <td class="c">4</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">24</td>
+        <td class="subj"><div class="t">Оказание услуг по производству погрузочно-разгрузочных и такелажных работ (услуги грузчиков )</div><div class="s">Удмуртия / Ижевск · ПРР / грузчики</div></td>
+        <td class="r">64 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">25</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению бригады грузчиков для выполнения погрузочных работ</div><div class="s">Рязанская обл. / Рязань · ПРР / грузчики</div></td>
+        <td class="r">128 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">26</td>
+        <td class="subj"><div class="t">Услуги грузчика</div><div class="s">Ставропольский край / Ессентуки · ПРР / грузчики</div></td>
+        <td class="r">16 150</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">27</td>
+        <td class="subj"><div class="t">Оказание услуг грузчиков</div><div class="s">Новосибирская обл. / Новосибирск · ПРР / грузчики</div></td>
+        <td class="r">600 000</td>
+        <td class="c">5</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">28</td>
+        <td class="subj"><div class="t">Оказание погрузочно-разгрузочных услуг (услуги грузчиков )</div><div class="s">Москва · ПРР / грузчики</div></td>
+        <td class="r">1 000 000</td>
+        <td class="c">9</td>
+        <td class="r">767 882</td>
+        <td class="r">17 838</td>
+        <td class="c cell-bad">3,0%</td>
+        <td class="c">2,3%</td>
+        <td class="c">85 320</td>
+        <td class="c">3,0%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">29</td>
+        <td class="subj"><div class="t">ОКПД2 52. 10. 19 Оказание услуг грузчиков по выгрузке/погрузке груза, относящегося к категории повышенной опасности</div><div class="s">Камчатский край / Петропавловск-Камчатский · ПРР / грузчики</div></td>
+        <td class="r">345 260</td>
+        <td class="c">3</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">30</td>
+        <td class="subj"><div class="t">Грузчик- наборщик. Два человека в графике 3/3 с8:00 до 18:00</div><div class="s">Новосибирская обл. · ПРР / грузчики</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">31</td>
+        <td class="subj"><div class="t">Услуги разнорабочего (грузчика)</div><div class="s">Крым / Симферополь · ПРР / грузчики</div></td>
+        <td class="r">99 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">32</td>
+        <td class="subj"><div class="t">Оказание услуг грузчиков по выносу мусора (ТКО) из квартир муниципального жилищного фонда</div><div class="s">Новосибирская обл. / Новосибирск · ПРР / грузчики</div></td>
+        <td class="r">420 000</td>
+        <td class="c">4</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">33</td>
+        <td class="subj"><div class="t">Грузчик - наборщик</div><div class="s">Новосибирская обл. · ПРР / грузчики</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">34</td>
+        <td class="subj"><div class="t">Оказание аутсорсинговых услуг по погрузке-разгрузке на объектах заказчика</div><div class="s">Регион не указан · ПРР / грузчики</div></td>
+        <td class="r">970 200</td>
+        <td class="c">9</td>
+        <td class="r">767 793</td>
+        <td class="r">212</td>
+        <td class="c cell-bad">0,0%</td>
+        <td class="c">0,0%</td>
+        <td class="c">85 310</td>
+        <td class="c">0,0%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">35</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению бригады грузчиков для выполнения погрузочных работ</div><div class="s">Рязанская обл. / Рязань · ПРР / грузчики</div></td>
+        <td class="r">32 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">36</td>
+        <td class="subj"><div class="t">Услуги грузчиков : погрузочно-разгрузочные работы, такелажные работы</div><div class="s">Воронежская обл. / Воронеж · ПРР / грузчики</div></td>
+        <td class="r">210 000</td>
+        <td class="c">2</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">37</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению бригады грузчиков для выполнения погрузочных работ</div><div class="s">Рязанская обл. · ПРР / грузчики</div></td>
+        <td class="r">32 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">38</td>
+        <td class="subj"><div class="t">Оказание услуг грузчиков</div><div class="s">Регион не указан · ПРР / грузчики</div></td>
+        <td class="r">720 000</td>
+        <td class="c">7</td>
+        <td class="r">641 526</td>
+        <td class="r">-71 526</td>
+        <td class="c cell-bad">-12,5%</td>
+        <td class="c">-12,5%</td>
+        <td class="c">91 647</td>
+        <td class="c">-12,5%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">42</td>
+        <td class="subj"><div class="t">Оказание аутсорсинговых услуг работников для раздачи питания</div><div class="s">Регион не указан · Пищеблок</div></td>
+        <td class="r">985 710</td>
+        <td class="c">9</td>
+        <td class="r">767 839</td>
+        <td class="r">9 386</td>
+        <td class="c cell-bad">1,6%</td>
+        <td class="c">1,2%</td>
+        <td class="c">85 315</td>
+        <td class="c">1,6%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">43</td>
+        <td class="subj"><div class="t">Оказание услуг кухонного работника и мойщика посуды</div><div class="s">Регион не указан · Пищеблок</div></td>
+        <td class="r">175 824</td>
+        <td class="c">2</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">44</td>
+        <td class="subj"><div class="t">Оказание аутсорсинговых услуг работников для раздачи питания</div><div class="s">Регион не указан · Пищеблок</div></td>
+        <td class="r">981 882</td>
+        <td class="c">9</td>
+        <td class="r">767 828</td>
+        <td class="r">7 122</td>
+        <td class="c cell-bad">1,2%</td>
+        <td class="c">0,9%</td>
+        <td class="c">85 314</td>
+        <td class="c">1,2%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">45</td>
+        <td class="subj"><div class="t">Оказание услуг кухонного работника и мойщика посуды</div><div class="s">Регион не указан · Пищеблок</div></td>
+        <td class="r">333 000</td>
+        <td class="c">3</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">46</td>
+        <td class="subj"><div class="t">Аутсорсинговые услуги для пищевого производства</div><div class="s">Санкт-Петербург · Пищеблок</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">49</td>
+        <td class="subj"><div class="t">Оказание аутсорсинговых услуг (уборщики производственных и служебных помещений) на объектах заказчика</div><div class="s">Татарстан / Казань · Производство</div></td>
+        <td class="r">6 829 130</td>
+        <td class="c">62</td>
+        <td class="r">4 505 570</td>
+        <td class="r">675 618</td>
+        <td class="c cell-ok">16,7%</td>
+        <td class="c">12,5%</td>
+        <td class="c">72 670</td>
+        <td class="c">16,7%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">50</td>
+        <td class="subj"><div class="t">Услуги по предоставлению персонала , рабочий по комплексному обслуживанию и ремонту зданий</div><div class="s">Москва · Эксплуатация зданий</div></td>
+        <td class="r">582 900</td>
+        <td class="c">5</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">55</td>
+        <td class="subj"><div class="t">Тендер на содержание строительных площадок линейным персоналом в составе: бригадир, сантехник, ключник, разнорабочий, электросварщик</div><div class="s">Москва · Разнорабочие</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">56</td>
+        <td class="subj"><div class="t">Предоставлению услуг разнорабочих ПП Хабаровск 202610_4599</div><div class="s">Хабаровский край / Хабаровск · Разнорабочие</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">57</td>
+        <td class="subj"><div class="t">Квалификационный отбор на содержание строительных площадок линейным персоналом в составе: бригадир, сантехник, ключник, разнорабочий , электросварщик на объектах Sminex</div><div class="s">Москва · Разнорабочие</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">58</td>
+        <td class="subj"><div class="t">Оказание услуг разнорабочих на строительных площадках</div><div class="s">Москва · Разнорабочие</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">59</td>
+        <td class="subj"><div class="t">Услуги разнорабочего (г. Ханты-Мансийск)</div><div class="s">ХМАО — Югра / Ханты-Мансийск · Разнорабочие</div></td>
+        <td class="r">176 000</td>
+        <td class="c">2</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">60</td>
+        <td class="subj"><div class="t">ГПХ Оказание возмездных услуг ( подсобный рабочий )</div><div class="s">Регион не указан · Разнорабочие</div></td>
+        <td class="r">130 318</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">61</td>
+        <td class="subj"><div class="t">Услуги подсобного рабочего</div><div class="s">Регион не указан · Разнорабочие</div></td>
+        <td class="r">149 730</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">62</td>
+        <td class="subj"><div class="t">Услуги подсобного рабочего</div><div class="s">Регион не указан · Разнорабочие</div></td>
+        <td class="r">149 730</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">63</td>
+        <td class="subj"><div class="t">Услуги подсобного рабочего</div><div class="s">Регион не указан · Разнорабочие</div></td>
+        <td class="r">149 730</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">64</td>
+        <td class="subj"><div class="t">Оказание услуг разнорабочего</div><div class="s">Регион не указан · Разнорабочие</div></td>
+        <td class="r">431 376</td>
+        <td class="c">4</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">65</td>
+        <td class="subj"><div class="t">услуги подсобного рабочего</div><div class="s">Саратовская обл. · Разнорабочие</div></td>
+        <td class="r">431 348</td>
+        <td class="c">4</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">66</td>
+        <td class="subj"><div class="t">услуги подсобного рабочего</div><div class="s">Саратовская обл. · Разнорабочие</div></td>
+        <td class="r">431 348</td>
+        <td class="c">4</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">67</td>
+        <td class="subj"><div class="t">Услуги аутсорсинга для СБН ( подсобные рабочие )</div><div class="s">Регион не указан · Разнорабочие</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">68</td>
+        <td class="subj"><div class="t">Оказание услуг по техническому обслуживанию зданий и сооружений, подсобные рабочие</div><div class="s">Регион не указан · Разнорабочие</div></td>
+        <td class="r">412 500</td>
+        <td class="c">4</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">69</td>
+        <td class="subj"><div class="t">Оказание услуг плотника и разнорабочего</div><div class="s">Регион не указан · Разнорабочие</div></td>
+        <td class="r">250 000</td>
+        <td class="c">2</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">70</td>
+        <td class="subj"><div class="t">Оказание аутсорсинговых услуг по сортировки урожая яблок</div><div class="s">Краснодарский край · Сельхоз</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">73</td>
+        <td class="subj"><div class="t">Услуги аутсорс компаний по предоставлению персонала для РЦ ВВ, Ростов</div><div class="s">Ростовская обл. · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">74</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала на склад МСК-Юг (закупка на утвержденных условиях)</div><div class="s">Москва · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">75</td>
+        <td class="subj"><div class="t">Комплексный аутсорсинг складских услуг и персонала</div><div class="s">Москва · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">76</td>
+        <td class="subj"><div class="t">Запрос цен PR 15/09-2026 - Оказание услуг аутсорсинга персонала на складе</div><div class="s">Московская обл. / Люберцы · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">77</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала на склады</div><div class="s">Иркутская обл. / Иркутск · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">78</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала на склады</div><div class="s">Свердловская обл. / Екатеринбург · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">79</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала на склад и в отдел доставки</div><div class="s">Приморский край / Владивосток · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">80</td>
+        <td class="subj"><div class="t">Услуги по предоставлению персонала (аутсорсинг ) для склада Читай Город в Московской области</div><div class="s">Московская обл. / Солнечногорск · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">81</td>
+        <td class="subj"><div class="t">Тендер на аутсорсинг складского персонала</div><div class="s">Москва · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">82</td>
+        <td class="subj"><div class="t">Предоставление услуг по аутсорсингу персонала на складской комплекс (МО, Дмитровский район)</div><div class="s">Московская обл. · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">83</td>
+        <td class="subj"><div class="t">Аутсорсинговые услуги по комплектации, сборке и размещения товара на складе в г. Санкт-Петербург</div><div class="s">Санкт-Петербург · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">84</td>
+        <td class="subj"><div class="t">Оказание аутсорсинговых услуг для РЦ (Новый)</div><div class="s">Санкт-Петербург · Склад</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">85</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению труда работников (дорожных рабочих)</div><div class="s">Московская обл. / Орехово-Зуево · Строительство</div></td>
+        <td class="r">300 000 000</td>
+        <td class="c">2 727</td>
+        <td class="r">194 503 628</td>
+        <td class="r">32 247 279</td>
+        <td class="c cell-ok">18,1%</td>
+        <td class="c">13,6%</td>
+        <td class="c">71 325</td>
+        <td class="c">18,1%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">86</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала (клининг)</div><div class="s">Ростовская обл. / Ростов-на-Дону · Клининг</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">98</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению труда работников</div><div class="s">Иркутская обл. / Иркутск · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">99</td>
+        <td class="subj"><div class="t">Оказание услуг по подбору и предоставлению персонала</div><div class="s">Оренбургская обл. / Оренбург · Не определён</div></td>
+        <td class="r">10 000 000</td>
+        <td class="c">91</td>
+        <td class="r">6 630 585</td>
+        <td class="r">964 561</td>
+        <td class="c cell-ok">16,2%</td>
+        <td class="c">12,2%</td>
+        <td class="c">72 864</td>
+        <td class="c">16,2%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">100</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению труда работников , соответствующих квалификационным требованиям</div><div class="s">Удмуртия / Глазов · Не определён</div></td>
+        <td class="r">71 815 245</td>
+        <td class="c">653</td>
+        <td class="r">46 617 332</td>
+        <td class="r">7 677 303</td>
+        <td class="c cell-ok">18,0%</td>
+        <td class="c">13,5%</td>
+        <td class="c">71 389</td>
+        <td class="c">18,0%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">101</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала</div><div class="s">Приморский край / Владивосток · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">102</td>
+        <td class="subj"><div class="t">Предоставление персонала (аутсорсинг /аутстаффинг)</div><div class="s">Удмуртия / Ижевск · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">103</td>
+        <td class="subj"><div class="t">Предоставление труда работников / персонала</div><div class="s">Регион не указан · Не определён</div></td>
+        <td class="r">200 000</td>
+        <td class="c">2</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">104</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению труда работников (персонала)</div><div class="s">Магаданская обл. / Магадан · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">105</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала</div><div class="s">Самарская обл. / Самара · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">106</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала</div><div class="s">Нижегородская обл. / Нижний Новгород · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">107</td>
+        <td class="subj"><div class="t">Предоставление труда работников (персонала)</div><div class="s">Ульяновская обл. / Димитровград · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">108</td>
+        <td class="subj"><div class="t">Закупка услуг на подбор и предоставление рабочей силы</div><div class="s">Пензенская обл. / Сердобск · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">109</td>
+        <td class="subj"><div class="t">Предоставление труда работников (персонала)</div><div class="s">Регион не указан · Не определён</div></td>
+        <td class="r">5 000 000</td>
+        <td class="c">45</td>
+        <td class="r">3 334 690</td>
+        <td class="r">467 732</td>
+        <td class="c cell-ok">15,8%</td>
+        <td class="c">11,8%</td>
+        <td class="c">74 104</td>
+        <td class="c">15,8%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">110</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению труда работников (аутстаффинг)</div><div class="s">Регион не указан · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">111</td>
+        <td class="subj"><div class="t">аутсорсинг персонала</div><div class="s">Нижегородская обл. / Нижний Новгород · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">112</td>
+        <td class="subj"><div class="t">оказание услуг по предоставлению труда работников , соответствующих квалификационным требованиям</div><div class="s">Удмуртия / Глазов · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">113</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению труда работников (персонала)</div><div class="s">Саха (Якутия) · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">114</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению труда работников (персонала)</div><div class="s">Красноярский край / Красноярск · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">115</td>
+        <td class="subj"><div class="t">Анализ рынка услуг по аутсорсингу персонала для объектов сети пунктов выдачи заказов (ПВЗ)</div><div class="s">Москва · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">116</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала</div><div class="s">Хабаровский край / Хабаровск · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">117</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала</div><div class="s">Новосибирская обл. / Новосибирск · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">118</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала в отдел доставки</div><div class="s">Санкт-Петербург · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">119</td>
+        <td class="subj"><div class="t">Оказание услуг по предоставлению труда работников (персонала)</div><div class="s">Красноярский край / Красноярск · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">120</td>
+        <td class="subj"><div class="t">Оказание услуг аутсорсинга персонала</div><div class="s">Ставропольский край · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">121</td>
+        <td class="subj"><div class="t">Оказание услуг аутсорсинга персонала</div><div class="s">Регион не указан · Не определён</div></td>
+        <td class="r">298 740</td>
+        <td class="c">3</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">122</td>
+        <td class="subj"><div class="t">Аутсорсинг персонала на ПВЗ</div><div class="s">Приморский край / Владивосток · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">123</td>
+        <td class="subj"><div class="t">Мониторинг Рынка - Аутсорсинг Персонала для торговых центров METRO</div><div class="s">Москва · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">124</td>
+        <td class="subj"><div class="t">Оказание услуг на предоставление персонала (аутсорсинг )</div><div class="s">Ульяновская обл. · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">125</td>
+        <td class="subj"><div class="t">Оказание услуг по подбору и предоставлению рабочей силы</div><div class="s">Регион не указан · Не определён</div></td>
+        <td class="r">375 000</td>
+        <td class="c">3</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">126</td>
+        <td class="subj"><div class="t">Оказание услуг по подбору и предоставлению рабочей силы</div><div class="s">Башкортостан / Стерлитамак · Не определён</div></td>
+        <td class="r">350 000</td>
+        <td class="c">3</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">127</td>
+        <td class="subj"><div class="t">Выбор поставщика по предоставлению услуг по подбору персонала розницы</div><div class="s">Нижегородская обл. / Нижний Новгород · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">128</td>
+        <td class="subj"><div class="t">Предоставление услуг по аутсорсингу процесса подбора персонала / Массовый набор / RPO.</div><div class="s">Московская обл. · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">129</td>
+        <td class="subj"><div class="t">Услуги по предоставлению наемной рабочей силы</div><div class="s">Калининградская обл. · Не определён</div></td>
+        <td class="r">3 080 000</td>
+        <td class="c">28</td>
+        <td class="r">2 065 031</td>
+        <td class="r">279 977</td>
+        <td class="c cell-ok">15,3%</td>
+        <td class="c">11,5%</td>
+        <td class="c">73 751</td>
+        <td class="c">15,3%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">130</td>
+        <td class="subj"><div class="t">Оказание аутсорсинговых услуг</div><div class="s">Москва · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">131</td>
+        <td class="subj"><div class="t">Закупка аутсорсинговых услуг для ресторанов Rostic&quot;s</div><div class="s">ХМАО — Югра / Нефтеюганск · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">132</td>
+        <td class="subj"><div class="t">Тендер на аутсорсинговые услуги для AZIMUT Сити Отель Воронеж</div><div class="s">Воронежская обл. / Воронеж · Не определён</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">135</td>
+        <td class="subj"><div class="t">Оказание услуг по Подбору персонала</div><div class="s">Сахалинская обл. · Подбор (RPO)</div></td>
+        <td class="r">9 999 660</td>
+        <td class="c">91</td>
+        <td class="r">6 630 584</td>
+        <td class="r">964 360</td>
+        <td class="c cell-ok">16,2%</td>
+        <td class="c">12,2%</td>
+        <td class="c">72 864</td>
+        <td class="c">16,2%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">136</td>
+        <td class="subj"><div class="t">Оказание услуг по подбору персонала</div><div class="s">Саха (Якутия) / Ленск · Подбор (RPO)</div></td>
+        <td class="r">3 879 600</td>
+        <td class="c">35</td>
+        <td class="r">2 605 242</td>
+        <td class="r">349 581</td>
+        <td class="c cell-ok">15,2%</td>
+        <td class="c">11,4%</td>
+        <td class="c">74 435</td>
+        <td class="c">15,2%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">137</td>
+        <td class="subj"><div class="t">Оказание услуг по подбору персонала</div><div class="s">Регион не указан · Подбор (RPO)</div></td>
+        <td class="r">150 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">138</td>
+        <td class="subj"><div class="t">Оказание услуг по поиску и подбору персонала</div><div class="s">Регион не указан · Подбор (RPO)</div></td>
+        <td class="r">3 018 235</td>
+        <td class="c">27</td>
+        <td class="r">2 002 087</td>
+        <td class="r">290 511</td>
+        <td class="c cell-ok">16,2%</td>
+        <td class="c">12,2%</td>
+        <td class="c">74 151</td>
+        <td class="c">16,2%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">139</td>
+        <td class="subj"><div class="t">Услуги по подбору персонала /рекрутинг/</div><div class="s">Москва · Подбор (RPO)</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">140</td>
+        <td class="subj"><div class="t">Закупка услуг по поиску и подбору персонала на АО &quot;Сегежский ЦБК&quot;</div><div class="s">Карелия / Сегежа · Подбор (RPO)</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">141</td>
+        <td class="subj"><div class="t">Оказание услуг по поиску и подбору кандидатов для трудоустройства</div><div class="s">Регион не указан · Подбор (RPO)</div></td>
+        <td class="r">5 700 000</td>
+        <td class="c">52</td>
+        <td class="r">3 776 096</td>
+        <td class="r">552 303</td>
+        <td class="c cell-ok">16,3%</td>
+        <td class="c">12,2%</td>
+        <td class="c">72 617</td>
+        <td class="c">16,3%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">142</td>
+        <td class="subj"><div class="t">Оказание услуг по поиску и подбору кандидатов для трудоустройства</div><div class="s">Регион не указан · Подбор (RPO)</div></td>
+        <td class="r">5 400 000</td>
+        <td class="c">49</td>
+        <td class="r">3 586 922</td>
+        <td class="r">516 059</td>
+        <td class="c cell-ok">16,1%</td>
+        <td class="c">12,1%</td>
+        <td class="c">73 202</td>
+        <td class="c">16,1%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">143</td>
+        <td class="subj"><div class="t">ОКПД2 78. 10. 12. 000 Услуги по подбору персонала</div><div class="s">Красноярский край · Подбор (RPO)</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">144</td>
+        <td class="subj"><div class="t">Оказание услуг по подбору персонала</div><div class="s">Москва · Подбор (RPO)</div></td>
+        <td class="r">15 900 000</td>
+        <td class="c">145</td>
+        <td class="r">10 431 243</td>
+        <td class="r">1 617 193</td>
+        <td class="c cell-ok">17,1%</td>
+        <td class="c">12,8%</td>
+        <td class="c">71 940</td>
+        <td class="c">17,1%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">145</td>
+        <td class="subj"><div class="t">Услуги по поиску и подбору персонала</div><div class="s">Регион не указан · Подбор (RPO)</div></td>
+        <td class="r">1 000 000</td>
+        <td class="c">9</td>
+        <td class="r">767 882</td>
+        <td class="r">17 838</td>
+        <td class="c cell-bad">3,0%</td>
+        <td class="c">2,3%</td>
+        <td class="c">85 320</td>
+        <td class="c">3,0%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">146</td>
+        <td class="subj"><div class="t">ОКАЗАНИЕ УСЛУГ ПО ПОДБОРУ ПЕРСОНАЛА</div><div class="s">Московская обл. / Серпухов · Подбор (RPO)</div></td>
+        <td class="r">99 000</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">147</td>
+        <td class="subj"><div class="t">оказание услуг по подбору персонала</div><div class="s">Регион не указан · Подбор (RPO)</div></td>
+        <td class="r">1 500 000</td>
+        <td class="c">14</td>
+        <td class="r">1 083 172</td>
+        <td class="r">78 246</td>
+        <td class="c cell-warn">8,8%</td>
+        <td class="c">6,6%</td>
+        <td class="c">77 369</td>
+        <td class="c">8,8%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">148</td>
+        <td class="subj"><div class="t">Оказание услуг по подбору персонала для закрытия вакантных должностей</div><div class="s">Санкт-Петербург · Подбор (RPO)</div></td>
+        <td class="r">21 915</td>
+        <td class="c">1</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">149</td>
+        <td class="subj"><div class="t">Оказание услуг рекрутинговых агенств</div><div class="s">Москва · Подбор (RPO)</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">150</td>
+        <td class="subj"><div class="t">Оказание услуг по поиску и подбору кандидатов</div><div class="s">Регион не указан · Подбор (RPO)</div></td>
+        <td class="r">49 500 000</td>
+        <td class="c">450</td>
+        <td class="r">32 234 406</td>
+        <td class="r">5 214 820</td>
+        <td class="c cell-ok">17,7%</td>
+        <td class="c">13,3%</td>
+        <td class="c">71 632</td>
+        <td class="c">17,7%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">151</td>
+        <td class="subj"><div class="t">Оказание услуг по поиску и подбору персонала для трудоустройства</div><div class="s">Регион не указан · Подбор (RPO)</div></td>
+        <td class="r">49 000 000</td>
+        <td class="c">445</td>
+        <td class="r">31 820 609</td>
+        <td class="r">5 228 293</td>
+        <td class="c cell-ok">18,0%</td>
+        <td class="c">13,5%</td>
+        <td class="c">71 507</td>
+        <td class="c">18,0%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">152</td>
+        <td class="subj"><div class="t">Оказание услуг по подбору персонала (АХР)</div><div class="s">Регион не указан · Подбор (RPO)</div></td>
+        <td class="r">4 684 800</td>
+        <td class="c">43</td>
+        <td class="r">3 208 228</td>
+        <td class="r">375 429</td>
+        <td class="c cell-warn">13,5%</td>
+        <td class="c">10,1%</td>
+        <td class="c">74 610</td>
+        <td class="c">13,5%</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr><tr>
+        <td class="c">153</td>
+        <td class="subj"><div class="t">Услуги по подбору персонала</div><div class="s">Санкт-Петербург · Подбор (RPO)</div></td>
+        <td class="r">—</td>
+        <td class="c">—</td>
+        <td class="r">—</td>
+        <td class="r">—</td>
+        <td class="c ">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c">—</td>
+        <td class="c"><span class="badge b-mute">Закрыт</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+</section>
+
+<section id="method">
+  <h2><span class="n">6</span>Методика и допущения</h2>
+  <p class="lead">Все числа пересчитываются из этих параметров. Замените их на фактические тарифы — отчёт пересоберётся.</p>
+  <div class="params">
+      <div class="param"><span>Переменные затраты на 1 чел.-мес</span><b>61 798 ₽</b></div>
+      <div class="param"><span>Разовые затраты на работника</span><b>97 000 ₽</b></div>
+      <div class="param"><span>Постоянные затраты проекта</span><b>100 000 ₽</b></div>
+      <div class="param"><span>НМЦ в расчёте на 1 чел.-мес (с НДС)</span><b>110 000 ₽</b></div>
+      <div class="param"><span>Скидка к НМЦ</span><b>5,0%</b></div>
+      <div class="param"><span>Срок проекта</span><b>12 мес</b></div>
+      <div class="param"><span>Режим налогообложения</span><b>ОСНО</b></div>
+      <div class="param"><span>Налог с оборота / прибыли</span><b>25,0% с прибыли</b></div>
+      <div class="param"><span>Отсрочка / аванс</span><b>45 дн. / 30,0%</b></div>
+      <div class="param"><span>Порог объёма сделки</span><b>6 чел.-мес</b></div>
+      <div class="param"><span>Минимальная НМЦ для входа</span><b>660 000 ₽</b></div>
+      <div class="param"><span>Вероятность победы</span><b>35,0%</b></div></div>
+  <div class="formulas">
+    <div><b>Валовая маржа</b><br><code>(Выручка − Себестоимость) / Выручка</code></div>
+    <div><b>Рентабельность продаж</b><br><code>Чистая прибыль / Выручка</code></div>
+    <div><b>Точка безубыточности по цене</b><br><code>(Переменные + Постоянные / Объём) / (1 − налог)</code></div>
+    <div><b>Запас прочности</b><br><code>(Цена − ТБ) / Цена</code></div>
+    <div><b>Объём контракта</b><br><code>НМЦ без НДС / рыночная ставка чел.-мес</code></div>
+    <div><b>Ожидаемая маржа</b><br><code>Чистая прибыль × вероятность победы</code></div>
+  </div>
+  <p class="note-line">При ОСНО запас прочности численно совпадает с валовой маржой: налог на прибыль берётся только
+  при положительной прибыли, поэтому «нулевая» цена покрывает ровно себестоимость. При УСН запас чуть выше маржи —
+  в цене заложен налог с оборота.</p>
+</section>
+
+<div class="foot">
+  <div>ООО «ДЕВАН КОНСАЛТЕНТС» · ИНН 7811816385 · Санкт-Петербург, пр. Обуховской Обороны, 86, лит. К</div>
+  <div>Отчёт носит управленческий характер и не является инвестиционной рекомендацией.</div>
+</div>
+</main>
+</body>
+</html>
