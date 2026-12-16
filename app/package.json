@@ -1,0 +1,14 @@
+{
+  "name": "tender-contour",
+  "version": "1.0.0",
+  "description": "Тендер-контур: загрузка выгрузки РосТендер → расчёт экономики и HTML-отчёт",
+  "main": "main.js",
+  "scripts": {
+    "start": "..\\runtime\\node_modules\\electron\\dist\\electron.exe ."
+  },
+  "author": "Dewan Consultants",
+  "license": "MIT",
+  "dependencies": {
+    "xlsx": "0.18.5"
+  }
+}

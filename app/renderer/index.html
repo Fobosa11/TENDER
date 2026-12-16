@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тендер-контур</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">ТК</div>
+      <div>
+        <div class="brand-name">Тендер-контур</div>
+        <div class="brand-sub">Dewan Consultants</div>
+      </div>
+    </div>
+
+    <div id="drop" class="drop" tabindex="0">
+      <div class="drop-icon">⬇</div>
+      <div class="drop-title">Перетащите выгрузку РосТендер</div>
+      <div class="drop-sub">.xlsx · тот же формат, что и раньше</div>
+      <button id="pick" class="btn btn-light" type="button">Выбрать файл</button>
+      <input id="file" type="file" accept=".xlsx,.xlsm,.xls" hidden>
+    </div>
+
+    <div id="status" class="status">Файл не загружен</div>
+
+    <div class="actions">
+      <button id="save" class="btn btn-primary" type="button" disabled>Сохранить HTML-отчёт</button>
+      <button id="print" class="btn btn-ghost" type="button" disabled>Печать / PDF</button>
+    </div>
+
+    <details class="params" open>
+      <summary>Допущения расчёта</summary>
+      <label>Зарплата рабочего, INR/мес
+        <input id="p-salary" type="number" value="28000" min="0" step="500">
+      </label>
+      <label>Ставка рынка, ₽ за чел.-мес
+        <input id="p-market" type="number" value="110000" min="0" step="5000">
+      </label>
+      <label>Срок проекта, мес
+        <input id="p-term" type="number" value="12" min="1" step="1">
+      </label>
+      <label>Скидка к НМЦ, %
+        <input id="p-disc" type="number" value="5" min="0" max="50" step="1">
+      </label>
+      <label>Режим
+        <select id="p-mode">
+          <option value="ОСНО" selected>ОСНО (НДС + налог на прибыль)</option>
+          <option value="УСН">УСН (без НДС, 6% с оборота)</option>
+        </select>
+      </label>
+      <label>Дата расчёта
+        <input id="p-date" type="date" value="2026-10-22">
+      </label>
+      <button id="recalc" class="btn btn-ghost" type="button">Пересчитать</button>
+    </details>
+
+    <div class="hint">
+      Книга не меняется: приложение только читает файл. На выходе — один самодостаточный
+      HTML-файл, который открывается в любом браузере и печатается в PDF.
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div id="empty" class="empty">
+      <div class="empty-card">
+        <h1>Загрузите выгрузку — получите расчёт</h1>
+        <p>Приложение прочитает таблицу РосТендер, посчитает по каждой закупке выручку,
+          себестоимость, маржу, рентабельность, точку безубыточности и запас прочности,
+          построит диаграмму Ганта и соберёт HTML-отчёт.</p>
+        <ul>
+          <li>Экономика считается по параметрам панели слева — их можно менять.</li>
+          <li>Решение Go / No-Go выводится автоматически по скорингу.</li>
+          <li>Отчёт печатается в PDF из браузера или из этого окна.</li>
+        </ul>
+      </div>
+    </div>
+    <iframe id="view" title="Предпросмотр отчёта" hidden></iframe>
+  </main>
+</div>
+
+<script src="../vendor/xlsx.full.min.js"></script>
+<script src="model.js"></script>
+<script src="report.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

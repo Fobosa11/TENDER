@@ -1,0 +1,5 @@
+node_modules/
+*.log
+# Скомпилированный бинарник Electron (180 МБ) не нужен в репозитории:
+# electron.exe/pull — это devDependency, ставится командой pnpm install в runtime/.
+runtime/node_modules/electron/dist/
